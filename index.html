@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Special Surprise</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #fff0f6, #e7f4ff, #fff7df);
+      color: #242038;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .card {
+      width: min(100%, 760px);
+      text-align: center;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(255,255,255,.9);
+      border-radius: 24px;
+      padding: clamp(24px, 5vw, 44px);
+      box-shadow: 0 18px 55px rgba(60, 50, 90, .12);
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 7vw, 3.4rem);
+      background: linear-gradient(90deg, #ff4f9a, #8b5cf6, #229ed9, #ff9f43);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .intro { color: #625d70; margin: 0 0 28px; }
+
+    form {
+      display: grid;
+      gap: 16px;
+      max-width: 420px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    label { font-weight: 700; font-size: .95rem; }
+
+    input {
+      width: 100%;
+      margin-top: 7px;
+      padding: 13px 14px;
+      border: 1px solid #d8d2e4;
+      border-radius: 12px;
+      font: inherit;
+      background: #fff;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #9b70e8;
+      box-shadow: 0 0 0 3px rgba(155,112,232,.15);
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 24px;
+      margin-top: 6px;
+      color: white;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: linear-gradient(90deg, #ff4f9a, #8757e8);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    button:hover { transform: translateY(-2px); box-shadow: 0 9px 22px rgba(135,87,232,.25); }
+
+    .surprise { display: none; }
+    .surprise.show { display: block; }
+
+    .welcome-name {
+      margin: 4px 0 22px;
+      font-size: clamp(2.4rem, 9vw, 5rem);
+      line-height: 1.1;
+      font-weight: 900;
+      overflow-wrap: anywhere;
+      background: linear-gradient(90deg, #ff3f91, #ff9d36, #24a6d5, #8a55e8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: namePop .8s ease both;
+    }
+
+    .photo-wrap {
+      opacity: 0;
+      transform: translateY(28px) scale(.97);
+      animation: photoEnter .9s ease .35s forwards;
+    }
+
+    .photo-wrap img {
+      display: block;
+      width: 100%;
+      max-height: 620px;
+      object-fit: contain;
+      margin: 0 auto;
+      border-radius: 18px;
+      box-shadow: 0 14px 35px rgba(40,30,70,.16);
+      background: #f5f2f8;
+    }
+
+    .photo-note { color: #777184; font-size: .9rem; margin-top: 12px; }
+
+    @keyframes namePop {
+      from { opacity: 0; transform: translateY(-18px) scale(.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes photoEnter {
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <section id="entry">
+      <h1>A Little Surprise ✨</h1>
+      <p class="intro">Enter your details to reveal your surprise.</p>
+
+      <form id="detailsForm">
+        <label>
+          Your name
+          <input id="personName" name="name" type="text" placeholder="Enter your name" autocomplete="name" required />
+        </label>
+
+        <label>
+          Date of birth
+          <input id="birthDate" name="birthDate" type="date" required />
+        </label>
+
+        <button type="submit">Submit</button>
+      </form>
+    </section>
+
+    <section id="surprise" class="surprise" aria-live="polite">
+      <h2 id="displayName" class="welcome-name"></h2>
+      <div class="photo-wrap">
+        <!-- Keep your image named "this.png" in the same folder as index.html. -->
+        <img src="this.png" alt="Your surprise image"
+             onerror="this.style.display='none'; document.getElementById('imageError').hidden=false;" />
+        <p id="imageError" class="photo-note" hidden>
+          Image not found. Place your image named <strong>this.png</strong> beside index.html.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById('detailsForm');
+    const entry = document.getElementById('entry');
+    const surprise = document.getElementById('surprise');
+    const displayName = document.getElementById('displayName');
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      const name = document.getElementById('personName').value.trim();
+      const birthDate = document.getElementById('birthDate').value;
+
+      if (!name || !birthDate) return;
+
+      displayName.textContent = name;
+      entry.hidden = true;
+      surprise.classList.add('show');
+    });
+  </script>
+</body>
+</html>
